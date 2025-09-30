@@ -21,7 +21,7 @@ public class LojaController {
 
     public LojaController(LojaService lojaService) {this.lojaService = lojaService;}
 
-    @PostMapping("/salvar-loja")
+    @PostMapping("/salvar")
     public ResponseEntity<?> salvarLoja(@RequestBody LojaDto lojaDto) {
         LojaModel lojaSalva = lojaService.create(lojaDto);
         return ResponseEntity.status(HttpStatus.CREATED).body(lojaSalva);

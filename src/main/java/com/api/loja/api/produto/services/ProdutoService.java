@@ -6,6 +6,7 @@ import com.api.loja.api.produto.repository.ProdutoRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
 
 @Service
@@ -15,28 +16,19 @@ public class ProdutoService {
         this.produtoRepository = produtoRepository;
     }
 
-    public ProdutoModel create(ProdutoDto dto) {
-        ProdutoModel produto = new ProdutoModel();
-
-        produto.setNome(dto.getNome());
-        produto.setDescricao(dto.getDescricao());
-        produto.setPreco(dto.getPreco());
-
+    public ProdutoModel create(ProdutoModel produto) {
         return produtoRepository.save(produto);
+    }
+
+    public Optional<ProdutoModel> FindById(UUID id) {
+        return produtoRepository.findById(id);
     }
 
     public List<ProdutoModel> listar() {
         return produtoRepository.findAll();
     }
 
-    public ProdutoModel atualizar(ProdutoDto dto, UUID id) {
-        var produto = produtoRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Produto não encontrado!"));
-
-        produto.setNome(dto.getNome());
-        produto.setDescricao(dto.getDescricao());
-        produto.setPreco(dto.getPreco());
-
+    public ProdutoModel atualizar(ProdutoModel produto) {
         return produtoRepository.save(produto);
     }
 

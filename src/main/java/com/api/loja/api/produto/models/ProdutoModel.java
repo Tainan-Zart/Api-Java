@@ -1,5 +1,7 @@
 package com.api.loja.api.produto.models;
 
+import com.api.loja.api.loja.models.LojaModel;
+import com.fasterxml.jackson.annotation.JsonBackReference;
 import jakarta.persistence.*;
 import lombok.Data;
 
@@ -15,4 +17,9 @@ public class ProdutoModel {
     private String nome;
     private String descricao;
     private double preco;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "laja_id")
+    @JsonBackReference
+    private LojaModel lojaModel;
 }
